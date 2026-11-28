@@ -1,5 +1,6 @@
 VAR engine_room_resume = -> engine_room_1
 VAR engine_room_completed = false
+VAR capitan_room_resume = -> capitan_room
 
 === chapter_2 ===
 
@@ -24,7 +25,7 @@ VAR engine_room_completed = false
 — Работаем группами. Нужно обследовать всё быстро и без глупостей. Кто берет машинное отделение и трюм? Кому рубка и каюта капитана? Ещё нужно осмотреть кают—компанию и пассажирские каюты. Кто туда?
 
 + {not engine_room_completed} #ptr [Машинное отделение и трюм] -> engine_room_resume
-+ #ptr [Рубка и каюта капитана] -> capitan_room
++ #ptr [Рубка и каюта капитана] -> capitan_room_resume
 + #ptr [Кают-компания и пассажирские каюты] -> first_room
 
 = first_room
