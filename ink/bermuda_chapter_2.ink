@@ -1,6 +1,7 @@
 VAR engine_room_resume = -> engine_room_1
 VAR engine_room_completed = false
 VAR capitan_room_resume = -> capitan_room
+VAR passenger_area_resume = -> chapter_2.first_room
 
 === chapter_2 ===
 
@@ -24,9 +25,18 @@ VAR capitan_room_resume = -> capitan_room
 После короткого осмотра Джессика хлопнула ладонями:
 — Работаем группами. Нужно обследовать всё быстро и без глупостей. Кто берет машинное отделение и трюм? Кому рубка и каюта капитана? Ещё нужно осмотреть кают—компанию и пассажирские каюты. Кто туда?
 
-+ {not engine_room_completed} #ptr [Машинное отделение и трюм] -> engine_room_resume
++ {passenger4_room_part2.professor_journal_reward == 0} #ptr [Кают-компания и пассажирские каюты]
+    // A save on deck can still contain the choice after all cabins were explored.
+    { passenger4_room_part2.professor_journal_reward > 0:
+        -> room_choises
+    }
+    // Older saves after the third cabin may still point to an earlier cabin.
+    { passenger3_room > 0 and passenger4_room_part1 == 0:
+        ~ passenger_area_resume = -> passenger4_room_part1
+    }
+    -> passenger_area_resume
 + #ptr [Рубка и каюта капитана] -> capitan_room_resume
-+ #ptr [Кают-компания и пассажирские каюты] -> first_room
++ {not engine_room_completed} #ptr [Машинное отделение и трюм] -> engine_room_resume
 
 = first_room
 Даша первой нырнула в тёмный проём люка. Металлическая лестница глухо отозвалась под ногами, воздух внутри яхты оказался тяжелее, чем снаружи — тёплый, чуть затхлый, с примесью соли и яичницы.
@@ -43,11 +53,16 @@ VAR capitan_room_resume = -> capitan_room
 — Я всегда внимательна. Просто не всегда к нужному.
 Даша усмехнулась и двинулась по узкому коридору. Двери кают шли одна за другой.
 
-+ #ptr [На палубу яхты] -> room_choises
-+ #ptr [Каюта четвёртого пассажира] -> passenger4_room_part1
++ #ptr [Каюта первого пассажира] -> passenger1_room
++ #ptr [На палубу яхты]
+    ~ passenger_area_resume = -> passenger1_room
+    -> room_choises
 
 === open_mad_joe_journal ===
+{ mad_joe_journal_second_part > 0:
+    -> mad_joe_journal_part3
+}
 { mad_joe_journal_part1 > 0:
-    -> mad_joe_journal_part2
+    -> mad_joe_journal_second_part
 }
 -> mad_joe_journal_part1

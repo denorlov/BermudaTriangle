@@ -391,14 +391,6 @@ body.dark {
      text-shadow: 0 0 10px currentColor;
    }
 
-   Use with # CLASS: old-paper
-   .old-paper {
-     background: rgba(139, 119, 92, 0.15);
-     padding: 0.8em 1em;
-     border-left: 3px solid rgba(139, 119, 92, 0.5);
-     font-style: italic;
-   }
-   
    Style all images:
    .story-image {
      border: 2px solid var(--color-accent-primary);
@@ -406,6 +398,11 @@ body.dark {
    }
    
    ============================================================================= */
+
+.old-paper {
+  font-size: var(--text-size-base);
+  font-style: normal;
+}
 
 /* Ensure outlined ligature icons have a matching hosted font available. */
 .nav-icon,

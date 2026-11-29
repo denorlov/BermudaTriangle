@@ -192,7 +192,7 @@ VAR chess_move_error_dismissed = false
 — Что именно? — сразу Джейк.
 — Записки. Я возвращаюсь, тут есть над чем поработать командой.
 
-+ #ptr [Вернутся на палубу яхты] -> chess_puzzle_solved_returns_to_team
++ #ptr [Вернутся на борт "Бе.ущей"] -> chess_puzzle_solved_returns_to_team
 
 = chess_puzzle_solved_returns_to_team
 
@@ -217,7 +217,8 @@ VAR chess_move_error_dismissed = false
 
 Они склонились над листами. История начинала раскрываться. Море за бортом было спокойным. Слишком спокойным.
 
-+ #ptr [Дневник Безумного Джо] -> open_mad_joe_journal
+* (captain_journal_reward) #ptr [Дневник Безумного Джо] -> open_mad_joe_journal
++ {captain_journal_reward > 0} #ptr [На палубу яхты] -> chapter_2.room_choises
 
 === function normalize_chess_move(answer) ===
 ~ temp move = LOWERCASE(TRIM(answer))

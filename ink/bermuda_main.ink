@@ -19,11 +19,17 @@ INCLUDE chapter2/engine_room_1.ink
 INCLUDE chapter2/engine_room_2.ink
 INCLUDE chapter2/engine_room_3.ink
 INCLUDE chapter2/capitan_room.ink
+INCLUDE chapter2/passanger1_room.ink
+INCLUDE chapter2/passanger2_room.ink
+INCLUDE chapter2/passanger3_room.ink
+INCLUDE chapter2/passanger3_red_blue_pillow.ink
 INCLUDE chapter2/passanger4_room_1.ink
-INCLUDE chapter2/auction.ink
+INCLUDE chapter2/passanger4_auction.ink
 INCLUDE chapter2/passanger4_room_2.ink
 INCLUDE chapter2/mad_joe_journal_1.ink
 INCLUDE chapter2/mad_joe_journal_2.ink
+INCLUDE chapter2/mad_joe_journal_3.ink
+INCLUDE chapter2/mad_joe_journal_check.ink
 
 //-> intro
 //-> chapter_1
