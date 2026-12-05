@@ -22,9 +22,12 @@ VAR passenger_area_resume = -> chapter_2.first_room
 
 :: На палубе яхты
 
-После короткого осмотра Джессика хлопнула ладонями:
-— Работаем группами. Нужно обследовать всё быстро и без глупостей. Кто берет машинное отделение и трюм? Кому рубка и каюта капитана? Ещё нужно осмотреть кают—компанию и пассажирские каюты. Кто туда?
+{ room_choises < 4:
+    После короткого осмотра Джессика хлопнула ладонями:
+    — Работаем группами. Нужно обследовать всё быстро и без глупостей. Кто берет машинное отделение и трюм? Кому рубка и каюта капитана? Ещё нужно осмотреть кают—компанию и пассажирские каюты. Кто туда?
+}
 
++ {not engine_room_completed} #ptr [Машинное отделение и трюм] -> engine_room_resume
 + {passenger4_room_part2.professor_journal_reward == 0} #ptr [Кают-компания и пассажирские каюты]
     // A save on deck can still contain the choice after all cabins were explored.
     { passenger4_room_part2.professor_journal_reward > 0:
@@ -35,8 +38,9 @@ VAR passenger_area_resume = -> chapter_2.first_room
         ~ passenger_area_resume = -> passenger4_room_part1
     }
     -> passenger_area_resume
-+ #ptr [Рубка и каюта капитана] -> capitan_room_resume
-+ {not engine_room_completed} #ptr [Машинное отделение и трюм] -> engine_room_resume
++ {capitan_room.chess_puzzle_solved_returns_to_team.captain_journal_reward == 0} #ptr [Рубка и каюта капитана] -> capitan_room_resume
+
++ -> DONE
 
 = first_room
 Даша первой нырнула в тёмный проём люка. Металлическая лестница глухо отозвалась под ногами, воздух внутри яхты оказался тяжелее, чем снаружи — тёплый, чуть затхлый, с примесью соли и яичницы.

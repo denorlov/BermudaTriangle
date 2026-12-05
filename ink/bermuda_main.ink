@@ -31,14 +31,14 @@ INCLUDE chapter2/mad_joe_journal_2.ink
 INCLUDE chapter2/mad_joe_journal_3.ink
 INCLUDE chapter2/mad_joe_journal_check.ink
 
-//-> intro
+-> intro
 //-> chapter_1
--> chapter_2
+//-> passenger4_room_part1
 
 ===next===
-+ [Далее…]
++ #ptr [Далее…]
 - ->->
 
 ===forward===
-+ [Вперед]
++ #ptr [Вперед]
 - ->->
