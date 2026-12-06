@@ -69,7 +69,7 @@ VAR necklace_wrong_attempts = 0
     -> necklace_hint ->
 }
 
-# USER_INPUT: necklace_code "Сколько разных ожерелий можно собрать?"
+# USER_INPUT: necklace_code "Сколько разных ожерелий можно собрать?" pattern="[0-9]+" hint="Допустимы только цифры (0–9)."
 + [Отправить # INPUT_SUBMIT] -> check_necklace_code
 + #ptr [На палубу яхты]
     ~ passenger_area_resume = -> necklace_puzzle

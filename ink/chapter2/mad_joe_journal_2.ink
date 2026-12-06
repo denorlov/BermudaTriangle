@@ -54,4 +54,7 @@
 
 На этом месте запись обрывается.
 
+{ reading_journal_from_inventory:
+    -> DONE
+}
 + #ptr [На палубу яхты] -> chapter_2.room_choises

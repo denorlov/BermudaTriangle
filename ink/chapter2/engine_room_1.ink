@@ -155,7 +155,7 @@ VAR cubic_tried_456 = false
 
 Кодовый замок словно расплывался в доброй, но насмешливой улыбке.
 
-# USER_INPUT: cubic_code "Введите трёхзначный код"
+# USER_INPUT: cubic_code "Введите трёхзначный код" pattern="[0-9]\{3\}" hint="Введите ровно три цифры (0–9)."
 
 -> cubic_check_code
 
@@ -215,7 +215,7 @@ VAR cubic_tried_456 = false
 
 = cubic_retry_input
 # IMAGE: assets/cubic.jpg
-# USER_INPUT: cubic_code "Введите трёхзначный код"
+# USER_INPUT: cubic_code "Введите трёхзначный код" pattern="[0-9]\{3\}" hint="Введите ровно три цифры (0–9)."
 + #ptr [Вернуться на палубу яхты]
     ~ engine_room_resume = -> engine_room_1.cubic_retry_input
     -> cubic_leave_for_deck

@@ -2,6 +2,7 @@
 
 # CHOICE_NUMBERS: off
 # AUTO_CLEAR: on
+# PAGE_MENU: region_map, expedition_inventory,, about_quest
 
 # TONE_INDICATORS: on
 # TONE: fire local_fire_department
@@ -30,6 +31,7 @@ INCLUDE chapter2/mad_joe_journal_1.ink
 INCLUDE chapter2/mad_joe_journal_2.ink
 INCLUDE chapter2/mad_joe_journal_3.ink
 INCLUDE chapter2/mad_joe_journal_check.ink
+INCLUDE bermuda_special_pages.ink
 
 -> intro
 //-> chapter_1
