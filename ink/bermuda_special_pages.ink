@@ -35,15 +35,8 @@ VAR reading_journal_from_inventory = false
 }
 // В адресах ссылок %_ защищает подчёркивания от Markdown шаблона.
 { journal_fragments > 0:
-    > Дневник Безумного Джо — найдено фрагментов {journal_fragments} из 3.
-    [Часть 1](\#ink:mad%_joe%_journal%_part1)
+    > Дневник Безумного Джо — [Часть 1](\#ink:mad%_joe%_journal%_part1){journal_fragments >= 2:, [Часть 2](\#ink:mad%_joe%_journal%_second%_part)}{journal_fragments >= 3:, [Часть 3](\#ink:mad%_joe%_journal%_part3)}
     ~ reading_journal_from_inventory = true
-}
-{ journal_fragments >= 2:
-    [Часть 2](\#ink:mad%_joe%_journal%_second%_part)
-}
-{ journal_fragments >= 3:
-    [Часть 3](\#ink:mad%_joe%_journal%_part3)
 }
 
 -> DONE
